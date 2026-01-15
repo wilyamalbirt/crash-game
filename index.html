@@ -1,1 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Crash Simulation - Demo</title>
+  <style>
+    body {
+      background:#111;
+      color:#fff;
+      font-family:Arial;
+      text-align:center;
+      padding-top:50px;
+    }
+    #multiplier {
+      font-size:60px;
+      margin-top:20px;
+    }
+    button {
+      padding:10px 20px;
+      margin-top:30px;
+      font-size:18px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Crash Simulation (Demo)</h1>
+<div id="multiplier">1.00x</div>
+<button onclick="startCrash()">START</button>
+
+<script>
+let running = false;
+let mult = 1.0;
+let interval;
+
+function startCrash(){
+  if(running) return;
+
+  running = true;
+  mult = 1.00;
+  document.getElementById("multiplier").innerText = mult.toFixed(2)+"x";
+
+  interval = setInterval(()=>{
+    mult += Math.random()*0.05; // growth speed
+    document.getElementById("multiplier").innerText = mult.toFixed(2)+"x";
+
+    // random crash event
+    if(Math.random() < 0.01){ 
+      clearInterval(interval);
+      document.getElementById("multiplier").innerText += " 💥";
+      running = false;
+    }
+
+  }, 50);
+}
+</script>
+
+</body>
+</html>
 
